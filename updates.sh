@@ -30,7 +30,7 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:00";
 Unattended-Upgrade::SyslogEnable "true";
 Unattended-Upgrade::SyslogFacility "daemon";
 $([ -n "$NOTIFY_EMAIL" ] && echo "Unattended-Upgrade::Mail \"${NOTIFY_EMAIL}\";" || echo "// Unattended-Upgrade::Mail \"\";")
-Unattended-Upgrade::MailReport "on-chande";
+Unattended-Upgrade::MailReport "on-change";
 EOF
 
 	cat > /etc/apt/apt.conf.d/20auto-upgrades <<EOF
@@ -44,7 +44,7 @@ EOF
 
 dry_run() {
 	log "Running dry-run to verify configuration..."
-	unattended-upgrade --dry-run --debug 2>&1 >> "$LOG_FILE"
+	unattended-upgrade --dry-run --debug >> "$LOG_FILE" 2>&1
 }
 
 main() {
