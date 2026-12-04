@@ -29,7 +29,6 @@ enabled = true
 port 	= ${SSH_PORT}
 filter	= sshd
 logpath	= /var/log/auth.log
-maxretry = ${MAX_RETRY}
 EOF
 	log "jail.local written (bantime=${BAN_TIME})"
 }
