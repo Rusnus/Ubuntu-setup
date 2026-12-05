@@ -59,6 +59,8 @@ main() {
 	fi
 
 	check_ubuntu
+ apt get update
+ log "apt package lists updates"
 	log "Ubuntu Setup started"
 
 	for module in "${modules[@]}"; do
