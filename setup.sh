@@ -55,12 +55,13 @@ main() {
 	done
 
 	if $run_all; then
-		modules=(users ssh firewall fail2ban updates)
+		modules=(users firewall ssh fail2ban updates)
 	fi
 
 	check_ubuntu
- apt get update
- log "apt package lists updates"
+	log "apt get update..."
+	apt-get update >> "$LOG_FILE" 2>&1
+	log "apt package lists updates"
 	log "Ubuntu Setup started"
 
 	for module in "${modules[@]}"; do
