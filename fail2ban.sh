@@ -39,7 +39,7 @@ enable_fail2ban() {
   return 1
  fi
  if ! systemctl restart fail2ban >> "$LOG_FILE" 2>&1; then
-  log "ERROR: failed to restart fail2ban, see $LOG_FILE
+  log "ERROR: failed to restart fail2ban, see $LOG_FILE"
   return 1
  fi
 
