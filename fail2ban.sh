@@ -34,8 +34,15 @@ EOF
 }
 
 enable_fail2ban() {
-	systemctl enable fail2ban > /dev/null 2>&1
-	systemctl restart fail2ban > /dev/null 2>&1
+	if ! systemctl enable fail2ban >> "$LOG_FILE" 2>&1; then
+  log "ERROR: failed to enable fail2ban, see $LOG_FILE"
+  return 1
+ fi
+ if ! systemctl restart fail2ban >> "$LOG_FILE" 2>&1; then
+  log "ERROR: failed to restart fail2ban, see $LOG_FILE
+  return 1
+ fi
+
 	sleep 2
 	fail2ban-client status sshd >> "$LOG_FILE" 2>&1 || log "fail2ban sshd jail not yet active"
 }
