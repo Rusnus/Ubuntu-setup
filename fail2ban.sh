@@ -34,7 +34,7 @@ EOF
 }
 
 enable_fail2ban() {
-	if ! systemctl enable fail2ban >> "$LOG_FILE" 2>&1; then
+ if ! systemctl enable fail2ban >> "$LOG_FILE" 2>&1; then
   log "ERROR: failed to enable fail2ban, see $LOG_FILE"
   return 1
  fi
