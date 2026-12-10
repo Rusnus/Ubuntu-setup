@@ -10,16 +10,18 @@ FIND_TIME="${FIND_TIME:-600}"
 MAX_RETRY="${MAX_RETRY:-5}"
 
 install_fail2ban() {
+	if dpkg -s fail2ban > /dev/null 2>&1; then
+		log "fail2ban already installed"
+		return 0
+	fi
 	if ! apt-get install -y fail2ban >> "$LOG_FILE" 2>&1; then
-		log "ERROR: failed to install fail2ban, see $LOG_FILE"
-		return 1
+		die "failed to install fail2ban, see $LOG_FILE"
 	fi
 	log "fail2ban installed"
 }
 
 configure_fail2ban() {
 	cat > /etc/fail2ban/jail.local <<EOF
-
 [DEFAULT]
 bantime = ${BAN_TIME}
 findtime = ${FIND_TIME}
@@ -35,17 +37,20 @@ EOF
 }
 
 enable_fail2ban() {
- if ! systemctl enable fail2ban >> "$LOG_FILE" 2>&1; then
-  log "ERROR: failed to enable fail2ban, see $LOG_FILE"
-  return 1
- fi
- if ! systemctl restart fail2ban >> "$LOG_FILE" 2>&1; then
-  log "ERROR: failed to restart fail2ban, see $LOG_FILE"
-  return 1
- fi
+	if ! systemctl enable fail2ban >> "$LOG_FILE" 2>&1; then
+		die "failed to enable fail2ban, see $LOG_FILE"
+	fi
+	if ! systemctl restart fail2ban >> "$LOG_FILE" 2>&1; then
+		die "failed to restart fail2ban, see $LOG_FILE"
+	fi
 
-	sleep 2
-	fail2ban-client status sshd >> "$LOG_FILE" 2>&1 || log "fail2ban sshd jail not yet active"
+	for _ in {1..5}; do
+		if fail2ban-client status sshd >> "$LOG_FILE" 2>&1; then
+			return 0
+		fi
+		sleep 1
+	done
+	warn "fail2ban sshd jail not yet active after 5 attempts"
 }
 
 main() {
@@ -57,4 +62,3 @@ main() {
 }
 
 main "$@"
-
