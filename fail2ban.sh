@@ -10,7 +10,10 @@ FIND_TIME="${FIND_TIME:-600}"
 MAX_RETRY="${MAX_RETRY:-5}"
 
 install_fail2ban() {
-	apt-get install -y fail2ban > /dev/null 2>&1
+	if ! apt-get install -y fail2ban >> "$LOG_FILE" 2>&1; then
+		log "ERROR: failed to install fail2ban, see $LOG_FILE"
+		return 1
+	fi
 	log "fail2ban installed"
 }
 
@@ -27,8 +30,6 @@ banaction = ufw
 [sshd]
 enabled = true
 port 	= ${SSH_PORT}
-filter	= sshd
-logpath	= /var/log/auth.log
 EOF
 	log "jail.local written (bantime=${BAN_TIME})"
 }
