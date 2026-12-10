@@ -50,7 +50,7 @@ enable_fail2ban() {
 		fi
 		sleep 1
 	done
-	die "fail2ban sshd jail not yet active after 5 attempts"
+	die "fail2ban sshd jail not yet active after 10 attempts"
 }
 
 main() {
