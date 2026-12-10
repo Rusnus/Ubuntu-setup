@@ -31,7 +31,7 @@ banaction = ufw
 
 [sshd]
 enabled = true
-port 	= ${SSH_PORT}
+port	= ${SSH_PORT}
 EOF
 	log "jail.local written (bantime=${BAN_TIME})"
 }
@@ -44,13 +44,13 @@ enable_fail2ban() {
 		die "failed to restart fail2ban, see $LOG_FILE"
 	fi
 
-	for _ in {1..5}; do
+	for _ in {1..10}; do
 		if fail2ban-client status sshd >> "$LOG_FILE" 2>&1; then
 			return 0
 		fi
 		sleep 1
 	done
-	warn "fail2ban sshd jail not yet active after 5 attempts"
+	die "fail2ban sshd jail not yet active after 5 attempts"
 }
 
 main() {
