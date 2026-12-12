@@ -50,7 +50,6 @@ enable_fail2ban() {
 }
 
 main() {
-	log "=== Module: fail2ban ==="
 	install_fail2ban
 	configure_fail2ban
 	enable_fail2ban
