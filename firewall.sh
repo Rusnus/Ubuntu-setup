@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
 
-set -euo pipefail
-
 SSH_PORT="${SSH_PORT:-22}"
-EXTRA_PORTS="${EXTRA_PORTS:-}" # e.g. 80/tcp 443/tcp
+EXTRA_PORTS="${EXTRA_PORTS:-}"
 
 install_ufw() {
 	if ! command -v ufw &>/dev/null; then
@@ -22,7 +21,7 @@ configure_ufw() {
 	ufw default deny incoming > /dev/null 2>&1
 	ufw default allow outgoing > /dev/null 2>&1
 
-	ufw allow "${SSH_PORT/tcp}" comment "SSH" > /dev/null 2>&1
+	ufw allow "${SSH_PORT}/tcp" comment "SSH" > /dev/null 2>&1
 	log "Allowed SSH on port ${SSH_PORT}/tcp"
 
 	if [[ -n "$EXTRA_PORTS" ]]; then
