@@ -10,11 +10,7 @@ FIND_TIME="${FIND_TIME:-600}"
 MAX_RETRY="${MAX_RETRY:-5}"
 
 install_fail2ban() {
-	if dpkg -s fail2ban > /dev/null 2>&1; then
-		log "fail2ban already installed"
-		return 0
-	fi
-	if ! apt-get install -y fail2ban >> "$LOG_FILE" 2>&1; then
+	if ! DEBIAN_FRONTEND=noninteractive apt-get install -y fail2ban python3-systemd >> "$LOG_FILE" 2>&1; then
 		die "failed to install fail2ban, see $LOG_FILE"
 	fi
 	log "fail2ban installed"
