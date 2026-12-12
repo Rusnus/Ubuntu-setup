@@ -7,12 +7,10 @@ SSH_PORT="${SSH_PORT:-22}"
 EXTRA_PORTS="${EXTRA_PORTS:-}"
 
 install_ufw() {
-	if ! command -v ufw &>/dev/null; then
-		apt-get install -y ufw > /dev/null 2>&1
-		log "ufw installed"
-	else
-		log "ufw already installed"
+	if ! DEBIAN_FRONTEND=noninteractive apt-get install -y ufw >> "$LOG_FILE" 2>&1; then
+		die "failed to install ufw, see $LOG_FILE"
 	fi
+	log "ufw installed"
 }
 
 configure_ufw() {
