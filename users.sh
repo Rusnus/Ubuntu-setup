@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-set -euo pipefail
 
 ADMIN_USER="${ADMIN_USER:-admin}"
 SSH_KEY_FILE="${SSH_KEY_FILE:-}"

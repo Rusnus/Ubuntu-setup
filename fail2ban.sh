@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-set -euo pipefail
 
 SSH_PORT="${SSH_PORT:-22}"
 BAN_TIME="${BAN_TIME:-3600}"

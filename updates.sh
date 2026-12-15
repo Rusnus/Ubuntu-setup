@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-set -euo pipefail
 
 REBOOT_IF_NEEDED="${REBOOT_IF_NEEDED:-false}"
 NOTIFY_EMAIL="${NOTIFY_EMAIL:-}"

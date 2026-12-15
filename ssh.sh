@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-set -euo pipefail
 
 SSH_PORT="${SSH_PORT:-22}"
 SSH_ALLOW_USERS="${SSH_ALLOW_USERS:-}"
