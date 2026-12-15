@@ -16,7 +16,7 @@ install_fail2ban() {
 }
 
 configure_fail2ban() {
-	cat > /etc/fail2ban/jail.local <<EOF
+	cat > /etc/fail2ban/jail.d/ubuntu-setup.local <<EOF
 [DEFAULT]
 bantime = ${BAN_TIME}
 findtime = ${FIND_TIME}
@@ -28,10 +28,13 @@ banaction = ufw
 enabled = true
 port	= ${SSH_PORT}
 EOF
-	log "jail.local written (bantime=${BAN_TIME})"
+	log "ubuntu-setup.local written (bantime=${BAN_TIME})"
 }
 
 enable_fail2ban() {
+	if ! fail2ban-client -t >> "$LOG_FILE" 2>&1; then
+		die "invalid fail2ban config, see $LOG_FILE"
+	fi
 	if ! systemctl enable fail2ban >> "$LOG_FILE" 2>&1; then
 		die "failed to enable fail2ban, see $LOG_FILE"
 	fi
