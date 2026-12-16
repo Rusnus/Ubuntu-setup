@@ -8,6 +8,19 @@ BAN_TIME="${BAN_TIME:-3600}"
 FIND_TIME="${FIND_TIME:-600}"
 MAX_RETRY="${MAX_RETRY:-5}"
 
+validate_vars() {
+	if ! [[ "$SSH_PORT" =~ ^0*[0-9]{1,5}$ ]] || ! (( 10#$SSH_PORT >= 1 && 10#$SSH_PORT <= 65535 )); then
+		die "SSH_PORT must be a number from 1 to 65535"
+	fi
+	SSH_PORT=$((10#$SSH_PORT))
+
+	if ! [[ "$MAX_RETRY" =~ ^0*[0-9]+$ ]]; then
+		die "MAX_RETRY must be a number"
+	fi
+	MAX_RETRY=$((10#$MAX_RETRY))
+
+}
+
 install_fail2ban() {
 	if ! DEBIAN_FRONTEND=noninteractive apt-get install -y fail2ban python3-systemd >> "$LOG_FILE" 2>&1; then
 		die "failed to install fail2ban, see $LOG_FILE"
@@ -52,6 +65,7 @@ enable_fail2ban() {
 }
 
 main() {
+	validate_vars
 	install_fail2ban
 	configure_fail2ban
 	enable_fail2ban
