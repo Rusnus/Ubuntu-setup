@@ -19,6 +19,14 @@ validate_vars() {
 	fi
 	MAX_RETRY=$((10#$MAX_RETRY))
 
+	if ! [[ "$BAN_TIME" =~ ^(-1|[1-9][0-9]{0-7}[smhdw]?)$ ]]; then 
+		die "invalid BAN_TIME"
+	fi
+
+	if ! [[ "$FIND_TIME" =~ ^[1-9][0-9]{0-7}[smhdw]?$ ]]; then
+		die "invalid FIND_TIME"
+	fi
+
 }
 
 install_fail2ban() {
