@@ -16,7 +16,7 @@ validate_vars() {
 		die "MAX_RETRY must be a number from 1 to 999"
 	fi
 
-	if ! [[ "$BAN_TIME" =~ ^(-1|[1-9][0-9]{0,5}[smhdw]?)$ ]]; then 
+	if ! [[ "$BAN_TIME" =~ ^(-1|[1-9][0-9]{0,5}[smhdw]?)$ ]]; then
 		die "invalid BAN_TIME"
 	fi
 
