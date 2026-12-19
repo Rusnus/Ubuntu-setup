@@ -9,24 +9,20 @@ FIND_TIME="${FIND_TIME:-600}"
 MAX_RETRY="${MAX_RETRY:-5}"
 
 validate_vars() {
-	if ! [[ "$SSH_PORT" =~ ^0*[0-9]{1,5}$ ]] || ! (( 10#$SSH_PORT >= 1 && 10#$SSH_PORT <= 65535 )); then
+	if ! [[ "$SSH_PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( $SSH_PORT > 65535 )); then
 		die "SSH_PORT must be a number from 1 to 65535"
 	fi
-	SSH_PORT=$((10#$SSH_PORT))
-
-	if ! [[ "$MAX_RETRY" =~ ^0*[0-9]+$ ]]; then
-		die "MAX_RETRY must be a number"
+	if ! [[ "$MAX_RETRY" =~ ^[1-9][0-9]{0,2}$ ]]; then
+		die "MAX_RETRY must be a number from 1 to 999"
 	fi
-	MAX_RETRY=$((10#$MAX_RETRY))
 
-	if ! [[ "$BAN_TIME" =~ ^(-1|[1-9][0-9]{0-7}[smhdw]?)$ ]]; then 
+	if ! [[ "$BAN_TIME" =~ ^(-1|[1-9][0-9]{0,5}[smhdw]?)$ ]]; then 
 		die "invalid BAN_TIME"
 	fi
 
-	if ! [[ "$FIND_TIME" =~ ^[1-9][0-9]{0-7}[smhdw]?$ ]]; then
+	if ! [[ "$FIND_TIME" =~ ^[1-9][0-9]{0,5}[smhdw]?$ ]]; then
 		die "invalid FIND_TIME"
 	fi
-
 }
 
 install_fail2ban() {
