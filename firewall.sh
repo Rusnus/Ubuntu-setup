@@ -32,7 +32,6 @@ configure_ufw() {
 	ufw limit "${SSH_PORT}/tcp" comment "SSH rate limit" > /dev/null 2>&1
 
 	ufw --force enable > /dev/null 2>&1
-	ufw reload > /dev/null 2>&1
 }
 
 show_status() {
@@ -41,7 +40,7 @@ show_status() {
 }
 
 main() {
-	log "=== Module: firewall ==="
+	validate_vars
 	install_ufw
 	configure_ufw
 	show_status
