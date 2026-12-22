@@ -88,7 +88,6 @@ validate_and_restart() {
 }
 
 main() {
-	log "=== Modules: SSH hardening ==="
 	backup_config
 	disable_conflicting_dropins
 	write_banner
