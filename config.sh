@@ -6,12 +6,12 @@ SSH_PORT="${SSH_PORT:-22}"
 EXTRA_PORTS="${EXTRA_PORTS:-}"
 SSH_ALLOW_USERS="${SSH_ALLOW_USERS:-}"
 BAN_TIME="${BAN_TIME:-3600}"
-FIND_TIME="{$FIND_TINE:-600}"
+FIND_TIME="${FIND_TINE:-600}"
 MAX_RETRY="${MAX_RETRY:-5}"
 REBOOT_IF_NEEDED="${REBOOT_IF_NEEDED:-false}"
 NOTIFY_EMAIL="${NOTIFY_EMAIL:-}"
 
-validate_vars() {
+validate_config() {
 	if ! [[ "$SSH_PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( $SSH_PORT > 65535 )); then
 		die "SSH_PORT must be a number from 1 to 65535"
 	fi
