@@ -47,7 +47,6 @@ dry_run() {
 }
 
 main() {
-	log "=== Module: automatic updates ==="
 	install_packages
 	configure_updates
 	dry_run
