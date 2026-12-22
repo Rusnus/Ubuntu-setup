@@ -38,11 +38,11 @@ configure_fail2ban() {
 bantime = ${BAN_TIME}
 findtime = ${FIND_TIME}
 maxretry = ${MAX_RETRY}
-backend = systemd
 banaction = ufw
 
 [sshd]
 enabled = true
+backend = systemd
 port	= ${SSH_PORT}
 EOF
 	log "ubuntu-setup.local written (bantime=${BAN_TIME})"
