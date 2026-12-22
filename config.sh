@@ -12,7 +12,7 @@ REBOOT_IF_NEEDED="${REBOOT_IF_NEEDED:-false}"
 NOTIFY_EMAIL="${NOTIFY_EMAIL:-}"
 
 validate_config() {
-	if ! [[ "$SSH_PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( $SSH_PORT > 65535 )); then
+	if ! [[ "$SSH_PORT" =~ ^[1-9][0-9]{0,4}$ ]] || (( SSH_PORT > 65535 )); then
 		die "SSH_PORT must be a number from 1 to 65535"
 	fi
 	if ! [[ "$MAX_RETRY" =~ ^[1-9][0-9]{0,2}$ ]]; then
