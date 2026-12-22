@@ -2,9 +2,8 @@
 set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
+source "$(dirname "$0")/config.sh"
 
-SSH_PORT="${SSH_PORT:-22}"
-SSH_ALLOW_USERS="${SSH_ALLOW_USERS:-}"
 SSHD_CONFIG="/etc/ssh/sshd_config"
 SSHD_CONFIG_DIR="/etc/ssh/sshd_config.d"
 BANNER_FILE="/etc/issue.net"
@@ -88,6 +87,7 @@ validate_and_restart() {
 }
 
 main() {
+	validate_config
 	backup_config
 	disable_conflicting_dropins
 	write_banner

@@ -2,9 +2,7 @@
 set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-REBOOT_IF_NEEDED="${REBOOT_IF_NEEDED:-false}"
-NOTIFY_EMAIL="${NOTIFY_EMAIL:-}"
+source "$(dirname "$0")/config.sh"
 
 install_packages() {
 	apt-get install -y unattended-upgrades apt-listchanges > /dev/null 2>&1
@@ -47,6 +45,7 @@ dry_run() {
 }
 
 main() {
+	validate_config
 	install_packages
 	configure_updates
 	dry_run

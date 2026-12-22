@@ -2,9 +2,7 @@
 set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-SSH_PORT="${SSH_PORT:-22}"
-EXTRA_PORTS="${EXTRA_PORTS:-}"
+source "$(dirname "$0")/config.sh"
 
 install_ufw() {
 	if ! DEBIAN_FRONTEND=noninteractive apt-get install -y ufw >> "$LOG_FILE" 2>&1; then
@@ -40,7 +38,7 @@ show_status() {
 }
 
 main() {
-	validate_vars
+	validate_config
 	install_ufw
 	configure_ufw
 	show_status

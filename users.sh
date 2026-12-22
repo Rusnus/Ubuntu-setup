@@ -2,9 +2,7 @@
 set -euo pipefail
 
 source "$(dirname "$0")/logger.sh"
-
-ADMIN_USER="${ADMIN_USER:-admin}"
-SSH_KEY_FILE="${SSH_KEY_FILE:-}"
+source "$(dirname "$0")/config.sh"
 
 create_users() {
 	if id "$ADMIN_USER" &>/dev/null; then
@@ -45,6 +43,7 @@ lock_root(){
 }
 
 main() {
+	validate_config
 	create_users
 	setup_ssh_key
 	lock_root
